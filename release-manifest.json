@@ -30,8 +30,8 @@
   "qualification": "Developer preview. Offline adapter and Mini tests passed. BLE-only in-car UAT pending; baseline mismatch remains unresolved.",
   "release_archive": {
     "path": "releases/scott-controller-0.20.1.zip",
-    "sha256": "02d9f3dfbd961f018e4b52d8923f530ea686b8e8d32d130c2ed2a07a6a2ab61c",
-    "bytes": 631342
+    "sha256": "99fd374fe20aacf038f05f9e3597b6f337ecc7fe650f1b9c683fb44f2558ab80",
+    "bytes": 632069
   },
   "review_validation": {
     "standalone_controller_build": "passed (ESP-IDF 5.5.4, application partition 29% free)",
@@ -39,7 +39,8 @@
     "controller_adapter_suites": "6 passed on standalone snapshot, including no-screen BLE regression",
     "accepted_mini_suites": "9 passed on accepted source in previous check",
     "mini_static_build": "passed on standalone snapshot; source Git blobs match accepted commit",
-    "published": false,
-    "hardware": "owner photograph of HW678 V6.0.0 USB-OTG jumper included; electrical qualification and BLE-only car UAT pending"
-  }
+    "hardware": "owner photograph of HW678 V6.0.0 USB-OTG jumper included; electrical qualification and BLE-only car UAT pending",
+    "standalone_mini_suites": "10 passed on public snapshot, including build validation"
+  },
+  "project_license": "MIT"
 }

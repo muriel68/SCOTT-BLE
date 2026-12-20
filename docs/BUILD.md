@@ -28,3 +28,14 @@ python -m unittest discover -s firmware/mission23_usb_cdc/tests -p 'test_*.py'
 ```
 
 These use simulated transports and worker states, including BLE commands with no touchscreen connected. They exercise routing and rejection gates without accessing hardware.
+
+Run the included Mini tests from the repository root with Node.js installed:
+
+```powershell
+Get-ChildItem tools/scott-mini/test_*.cjs | ForEach-Object {
+    node $_.FullName
+    if ($LASTEXITCODE -ne 0) { throw "Test failed: $($_.Name)" }
+}
+```
+
+The ten Mini suites cover protocol, fingerprinted profiles, recovery, reconnect, correlated readback, fault handling, scheduling, spectrum framing and static site packaging.
