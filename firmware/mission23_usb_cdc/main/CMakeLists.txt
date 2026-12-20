@@ -1,0 +1,6 @@
+idf_component_register(SRCS "scott_console_service.c" "../../shared/scott_console_wire.c" "../../shared/scott_status_wire.c" "scott_uart_status.c" "scott_usb_cdc.c" "scott_diag.c" "../core/scott_journal.c" "scott_mini_ble.c" "../core/scott_names.c" "../core/scott_gain.c" "../core/scott_eq_view.c" "../core/scott_overlay.c" "scott_slot_ble.c" "../core/scott_slot.c" "scott_mic.c" "scott_spectrum_service.c" "../core/scott_spectrum.c" "scott_mic_ble.c" "scott_research_ble.c" "../core/scott_acoustic.c" "../core/scott_capture.c" "../core/scott_pcm.c" "scott_ble.c" "../core/scott_manual.c" "../core/scott_curve.c" "../core/scott_live.c" "../core/scott_link.c" "../core/scott_startup.c" "../core/scott_config.c" "../core/scott_summary.c" "../core/scott_response.c" "../core/scott_report.c"
+ INCLUDE_DIRS "../core" "../../shared"
+ PRIV_REQUIRES esp_driver_uart esp_driver_gpio esp_psram esp_driver_i2s usb usb_host_cdc_acm esp_app_format esp_system esp_timer zlib mbedtls bt nvs_flash)
+
+execute_process(COMMAND git rev-parse HEAD WORKING_DIRECTORY "${CMAKE_CURRENT_LIST_DIR}/../../.." OUTPUT_VARIABLE SCOTT_SOURCE_SHA OUTPUT_STRIP_TRAILING_WHITESPACE)
+target_compile_definitions(${COMPONENT_LIB} PRIVATE SCOTT_SOURCE_SHA="${SCOTT_SOURCE_SHA}")

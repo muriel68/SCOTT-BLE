@@ -1,0 +1,31 @@
+{
+  "controller": {
+    "version": "0.20.1-uart-ui",
+    "original_source_commit": "5af5a5cd06835d28ccf824037d53258ea9026067",
+    "sdk": "ESP-IDF 5.5.4 (original installed SDK reports dirty)",
+    "files": {
+      "bootloader/bootloader.bin": {
+        "sha256": "f0731d24f5000beb0905a61c6ec7f1165415f685a4697b00bb300e297f66d289",
+        "bytes": 20832
+      },
+      "partition_table/partition-table.bin": {
+        "sha256": "7f00b6c042a89b15b0cac534f82ed988caf29278ff5700b0c511eb1b5bb7c820",
+        "bytes": 3072
+      },
+      "scott_usb_cdc.bin": {
+        "sha256": "0d0c5c1742232fd184e2872414bd57aeeee5e06af6d4b3300aeb884500f83637",
+        "bytes": 744576
+      },
+      "flash_args": {
+        "sha256": "e8f5c52bdf434edc03af9d43e1866bfb000618b803c5b843e0c45bd024726bd5",
+        "bytes": 155
+      }
+    }
+  },
+  "mini": {
+    "version": "0.19.6",
+    "original_source_commit": "62ce0954f2e28563dd971ece0fc0377c460e3690",
+    "live_url": "https://muriel68.github.io/SCOTT/"
+  },
+  "qualification": "Developer preview. Offline adapter and Mini tests passed. BLE-only in-car UAT pending; baseline mismatch remains unresolved."
+}

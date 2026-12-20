@@ -1,0 +1,143 @@
+menu "S.C.O.T.T. read-only startup"
+config SCOTT_STARTUP_SETTLE_MS
+    int "Initial passive settling delay after USB enumeration (milliseconds)"
+    range 0 10000
+    default 1000
+    help
+        Laboratory policy setting, not an established DSP wake-up requirement.
+        Logged before identity attempts. The 30-second post-enumeration budget
+        is fixed; increasing this delay does not extend it or permit new commands.
+config SCOTT_DETAILED_PROFILE
+    bool "Print detailed filters, routing, per-response timing and per-frequency predictions"
+    default n
+    help
+        Logging only. Default is a compact saved-output/model summary.
+        Errors, warnings, invalidation and overall results remain visible in either mode.
+config SCOTT_VERBOSE_DIAGNOSTICS
+    bool "Print complete XML and raw USB/application hex (instead of profile summary)"
+    default n
+    help
+        Explicit diagnostic build option only. No UART commands or new DSP queries.
+        Default output is a bounded saved-profile summary. Diagnostic logs can contain personal data.
+endmenu
+
+menu "S.C.O.T.T. Mission30 BLE manual EQ"
+config SCOTT_TEN_BAND_BENCH_WRITES
+    bool "Explicitly enabled ten-band isolated bench build"
+    default n
+    depends on !SCOTT_MANUAL_WRITES
+    help
+        Allocates neutral mapped stages; occupied stages retain f/Q and original
+        raw live coefficients. Some fully occupied outputs cannot represent all
+        nominal bands; the UI must report partial group coverage honestly.
+        No writes occur until the operator moves a slider. No persistent save.
+config SCOTT_MANUAL_WRITES
+    bool "Compile manual EQ transactions (requires separate Captain bench authorisation and reviewed local target bindings)"
+    default n
+    help
+        Disabled in delivered firmware. BLE cannot enable it or provide register addresses.
+        This option alone does not allocate EQ stages. No default bindings are supplied.
+        Never enable for production installation without reviewed per-target protection.
+endmenu
+
+menu "S.C.O.T.T. independent INMP441 framework"
+config SCOTT_MIC_FRAMEWORK
+    bool "Compile explicit-start microphone service (never auto-starts)"
+    default n
+    help
+        No microphone callback reaches BLE or USB control. No default GPIO use.
+        API start also requires explicit pin and restored/idle bench qualification.
+config SCOTT_MIC_BCLK
+    int "I2S BCLK GPIO (-1 unassigned)"
+    range -1 48
+    default -1
+config SCOTT_MIC_WS
+    int "I2S WS GPIO (-1 unassigned)"
+    range -1 48
+    default -1
+config SCOTT_MIC_DIN
+    int "I2S SD input GPIO (-1 unassigned)"
+    range -1 48
+    default -1
+config SCOTT_MIC_RATE
+    int "Capture sample rate (Hz)"
+    range 8000 48000
+    default 16000
+config SCOTT_MIC_DURATION_MS
+    int "Finite capture duration after warmup (ms)"
+    range 100 60000
+    default 5000
+endmenu
+
+config SCOTT_MIC_BLE_CAPTURE
+    bool "Enable explicitly requested three-second BLE microphone captures"
+    default n
+    depends on SCOTT_MIC_FRAMEWORK
+    help
+        Capture button on the existing SCOTT-M30 BLE console. Fixed confirmed
+        GPIO4/5/6, left slot, 16kHz,3000ms plus warmup. No automatic start or EQ link.
+
+config SCOTT_COMPLETION_READS
+    bool "Bench completion-driven validated read responses"
+    default n
+    help
+        Owner-drained complete-frame startup, EQ snapshot and slot queries.
+        Absolute timeouts, malformed/detach failure and write pacing unchanged.
+
+config SCOTT_GAIN_FRONT_VERIFIED
+    bool "Enable Front scalar gain binding for authorised bench testing"
+    depends on SCOTT_TEN_BAND_BENCH_WRITES
+    default n
+    help
+        Requires Captain authorisation; fresh live originals and independent
+        readback remain mandatory. Physical effects are bench-qualified separately.
+config SCOTT_GAIN_REAR_VERIFIED
+    bool "Enable Rear scalar gain binding for authorised bench testing"
+    depends on SCOTT_TEN_BAND_BENCH_WRITES
+    default n
+    help
+        Requires Captain authorisation and verified scalar readback. Bench testing
+        establishes C/D output effects and exact restoration; enabling this
+        flag is not evidence that physical isolation is already qualified.
+
+config SCOTT_GAIN_SUB_BENCH
+    bool "Enable E/F scalar gain binding for authorised bench testing"
+    depends on SCOTT_TEN_BAND_BENCH_WRITES
+    default n
+    help
+        Explicit Captain-authorised E/F effect/restoration experiment. Successful
+        scalar reads do not alone prove physical output effects. No Save/Store.
+
+config SCOTT_LIVE_SPECTRUM
+    bool "Optional read-only live spectrum telemetry"
+    depends on SCOTT_MIC_BLE_CAPTURE
+    default n
+    help
+        Explicit LIVE request only. GPIO4/5/6 left slot32kHz; no DSP control link.
+
+config SCOTT_DIAGNOSTICS
+    bool "Bounded read-only engineering journal"
+    default y
+
+config SCOTT_UART_STATUS
+    bool "Read-only screen status on UART1 (TX only)"
+    depends on SCOTT_DIAGNOSTICS
+    default n
+    help
+        Broadcast cached owner status at 2 Hz. No requests, DSP queries or writes.
+        UART0 console, native USB host and Mini BLE are retained.
+config SCOTT_UART_STATUS_TX
+    int "Controller UART1 TX GPIO (confirm physical board pinout)"
+    depends on SCOTT_UART_STATUS
+    range 0 48
+    default 8
+
+config SCOTT_SCREEN_CONTROL
+    bool "Native touchscreen client (UART commands, Mini priority)"
+    depends on SCOTT_UART_STATUS
+    default n
+config SCOTT_SCREEN_RX
+    int "Controller UART1 RX GPIO"
+    depends on SCOTT_SCREEN_CONTROL
+    default 9
+    range 0 48
