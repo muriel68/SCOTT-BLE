@@ -17,3 +17,14 @@ node tools/scott-mini/build.cjs --out _site
 ```
 
 The generated site can be hosted on HTTPS for Bluefy. Different origins use separate browser storage and Bluetooth permissions. The existing hosted [Mini](https://muriel68.github.io/SCOTT/) is available for the phone setup. Original source commit identifiers and firmware checksums are recorded in `release-manifest.json`. Historical development fixtures are omitted from this standalone snapshot.
+
+## Offline regression checks
+
+The six included controller adapter tests run on a PC with Python 3 and a native C compiler. From a Visual Studio Developer PowerShell, at the repository root:
+
+```powershell
+$env:CC = 'cl'
+python -m unittest discover -s firmware/mission23_usb_cdc/tests -p 'test_*.py'
+```
+
+These use simulated transports and worker states, including BLE commands with no touchscreen connected. They exercise routing and rejection gates without accessing hardware.

@@ -27,5 +27,19 @@
     "original_source_commit": "62ce0954f2e28563dd971ece0fc0377c460e3690",
     "live_url": "https://muriel68.github.io/SCOTT/"
   },
-  "qualification": "Developer preview. Offline adapter and Mini tests passed. BLE-only in-car UAT pending; baseline mismatch remains unresolved."
+  "qualification": "Developer preview. Offline adapter and Mini tests passed. BLE-only in-car UAT pending; baseline mismatch remains unresolved.",
+  "release_archive": {
+    "path": "releases/scott-controller-0.20.1.zip",
+    "sha256": "02d9f3dfbd961f018e4b52d8923f530ea686b8e8d32d130c2ed2a07a6a2ab61c",
+    "bytes": 631342
+  },
+  "review_validation": {
+    "standalone_controller_build": "passed (ESP-IDF 5.5.4, application partition 29% free)",
+    "rebuild_sha256": "ec2a8160affc174bd20cd455ebcdb41f86f6096b6a74ac6cd97909d4357ef787",
+    "controller_adapter_suites": "6 passed on standalone snapshot, including no-screen BLE regression",
+    "accepted_mini_suites": "9 passed on accepted source in previous check",
+    "mini_static_build": "passed on standalone snapshot; source Git blobs match accepted commit",
+    "published": false,
+    "hardware": "owner photograph of HW678 V6.0.0 USB-OTG jumper included; electrical qualification and BLE-only car UAT pending"
+  }
 }

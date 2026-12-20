@@ -11,11 +11,13 @@ flowchart LR
   A[Fused 12 V amplifier supply] --> D
 ```
 
-Use the USB-to-UART port for programming and power. The native OTG port carries the MATCH connection. ESP32-S3 native USB uses GPIO19 for D− and GPIO20 for D+. The DSP has its own fused 12 V supply.
+Use the USB-to-UART port (marked COM on the photographed board) for programming and power. The native OTG port (marked USB) carries the MATCH connection. ESP32-S3 native USB uses GPIO19 for D− and GPIO20 for D+. The DSP has its own fused 12 V supply.
 
 ## OTG jumper on the underside
 
-The owner's HW678 board used a bridged OTG jumper. Identify the dedicated two-pad jumper marked for native USB OTG power on the actual board. The board-specific photograph is still needed for this guide. Verify the schematic or obtain a confirmed matching board reference before soldering.
+The owner's HW678 V6.0.0 board is shown below. Locate the small rectangular pair of solder pads immediately above the `USB-OTG` silkscreen, near the USB connector. The photograph shows the owner's existing solder work. Match the PCB revision and jumper before modifying a board. Keep adjacent vias and connector solder joints free of solder bridges.
+
+![Owner's actual HW678 underside, showing the USB-OTG jumper above its silkscreen](images/hw678-usb-otg.png)
 
 Once the correct pads are identified, disconnect all power and USB cables. Clean the pads, apply electronics flux and use a fine-tipped soldering iron with a small amount of solder to connect the two pads. Inspect under magnification and check continuity across the bridge. Verify that solder has not connected nearby pads and that the supply rail is free of a short to ground.
 

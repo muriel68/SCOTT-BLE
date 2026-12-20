@@ -22,4 +22,8 @@ An incompatible or changed tune can trigger a baseline mismatch. Recovery Mode a
 
 The controller image includes an optional UART display service. For the phone-only setup, leave its display connector disconnected. The firmware and Mini source are provided here as a self-contained snapshot of the development project. S.C.O.T.T. is unaffiliated with Audiotec Fischer, MATCH or Bluefy.
 
-**Release review pending:** exact board underside photo, electrical qualification of the OTG power path, in-car UAT, project licence decision and publication approval.
+## Source availability
+
+The SCOTT project source is made available for inspection. The project owner has chosen to withhold a general reuse licence for now. External dependencies retain their own licence terms, documented in [third-party notices](third-party/README.md). The packaged firmware is intended for evaluation with the setup described above.
+
+**Release review pending:** electrical qualification of the OTG power path, in-car UAT and publication approval. The hardware guide includes the original controller owner's underside photo.
